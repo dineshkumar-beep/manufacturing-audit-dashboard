@@ -6,6 +6,14 @@ A public, generic starter template for tracking manufacturing audit requirements
 
 After the first successful deployment, open <https://dineshkumar-beep.github.io/manufacturing-audit-dashboard/>.
 
+### Enable the public demo the first time
+
+1. Open this repository and select **Settings**.
+2. Select **Pages** in the sidebar.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Open **Actions**, select **Deploy dashboard to GitHub Pages**, then select **Run workflow** on the `main` branch.
+5. After the run succeeds, open the public demo link above.
+
 ## Run locally
 
 1. Install Python 3 if it is not already available.
