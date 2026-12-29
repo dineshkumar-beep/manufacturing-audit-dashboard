@@ -15,9 +15,9 @@ const PROFILE_FIELDS = [
   ["contactPhone", "Contact phone", "Phone number"],
   ["contactEmail", "Contact email", "name@company.com", "email"],
   ["commodity", "Commodity / program", "Program or commodity"],
-  ["sqaName", "Auditor name", "Name"],
-  ["sqaPhone", "Auditor phone", "Phone number"],
-  ["sqaEmail", "Auditor email", "name@company.com", "email"]
+  ["auditorName", "Auditor name", "Name"],
+  ["auditorPhone", "Auditor phone", "Phone number"],
+  ["auditorEmail", "Auditor email", "name@company.com", "email"]
 ];
 
 const STORAGE_KEY = "manufacturing-audit-v1";
