@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <link rel="icon" href="data:,">
+    <title>Manufacturing audit dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Manufacturing audit dashboard home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-copy">
+          <strong>AUDIT <span>QUALITY SYSTEMS</span></strong>
+          <small>Manufacturing requirements</small>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="workbook-label"><span class="live-dot"></span> AUDIT TEMPLATE</span>
+        <button id="export-button" class="button button-outline" type="button">Export CSV <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">QUALITY SYSTEMS · SELF-ASSESSMENT</div>
+          <h1>Audit dashboard</h1>
+          <p>Track requirements, close action plans, and keep evidence beside every answer.</p>
+        </div>
+        <div class="source-tag"><span aria-hidden="true">▤</span> Manufacturing audit template</div>
+      </section>
+
+      <section class="supplier-panel panel" aria-labelledby="supplier-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="supplier-heading">Organization profile</h2>
+            <p>Assessment details. Add or update them as needed.</p>
+          </div>
+          <span class="saved-state" id="saved-state"><span class="saved-dot"></span> Saved in this browser</span>
+        </div>
+        <div class="supplier-fields" id="supplier-fields"></div>
+      </section>
+
+      <section class="overview-section" aria-labelledby="overview-heading">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">ASSESSMENT SNAPSHOT</div>
+            <h2 id="overview-heading">Requirement status</h2>
+          </div>
+          <div class="assessed-count" id="assessed-count"></div>
+        </div>
+        <div class="metric-grid" id="metrics" aria-live="polite"></div>
+        <div class="progress-panel panel">
+          <div class="progress-copy">
+            <strong>Assessment coverage</strong>
+            <span id="coverage-copy"></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Assessment coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="coverage-bar">
+            <span class="progress-fill"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="requirements-section" aria-labelledby="requirements-heading">
+        <div class="section-title-row list-title-row">
+          <div>
+            <div class="eyebrow">AUDIT CHECKLIST</div>
+            <h2 id="requirements-heading">Manufacturing requirements <span class="count-pill" id="result-count"></span></h2>
+          </div>
+        </div>
+        <div class="toolbar panel">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search requirements</span>
+            <input id="search-input" type="search" placeholder="Search requirement, evidence, owner…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <label class="select-filter">
+            <span class="sr-only">Filter by status</span>
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="yellow">Yellow · Action needed</option>
+              <option value="red">Red · Critical</option>
+              <option value="green">Green · Meets requirement</option>
+              <option value="na">Not applicable</option>
+              <option value="unassessed">Unassessed</option>
+            </select>
+          </label>
+          <label class="select-filter process-filter">
+            <span class="sr-only">Filter by process</span>
+            <select id="process-filter">
+              <option value="all">All processes</option>
+            </select>
+          </label>
+        </div>
+        <div id="question-list" class="question-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state panel" hidden>
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <strong>No requirements match</strong>
+          <p>Try a different search or clear the selected filters.</p>
+          <button id="clear-filters" class="button button-outline" type="button">Clear filters</button>
+        </div>
+      </section>
+      <footer class="page-footer">
+        <span>Manufacturing audit dashboard template</span>
+        <span>Assessment changes and uploaded evidence remain in this browser.</span>
+      </footer>
+    </main>
+
+    <dialog id="preview-dialog" class="preview-dialog">
+      <div class="preview-header">
+        <div>
+          <span class="eyebrow">EVIDENCE PREVIEW</span>
+          <h2 id="preview-title">Evidence file</h2>
+        </div>
+        <button id="close-preview" class="icon-button" type="button" aria-label="Close preview">×</button>
+      </div>
+      <div id="preview-content" class="preview-content"></div>
+      <div class="preview-actions">
+        <a id="download-preview" class="button button-primary" download>Download file</a>
+        <button id="close-preview-footer" class="button button-outline" type="button">Close</button>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
